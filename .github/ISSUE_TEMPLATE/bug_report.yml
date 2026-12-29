@@ -1,0 +1,56 @@
+name: Report a problem
+description: An alarm didn't sound, said the wrong thing, or the app misbehaved.
+title: "[Problem] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report this. Please don't include passwords, API keys
+        or other secrets anywhere in this form: this page is public.
+  - type: input
+    id: version
+    attributes:
+      label: App version
+      description: Settings → About shows it, for example 1.2.47.0.
+      placeholder: 1.2.47.0
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: What is it about?
+      options:
+        - Ramp or schedule announcement
+        - Revision not received
+        - Frequency alarm
+        - Deviation alarm
+        - Metering server alarm
+        - Dashboard tiles
+        - Voice or sound
+        - Sign-in
+        - Updates or installation
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you see or hear, and what did you expect instead?
+    validations:
+      required: true
+  - type: input
+    id: when
+    attributes:
+      label: When did it happen?
+      description: The date, time and block help match it to the log.
+      placeholder: 29-12-2026, 00:15, block 2
+  - type: textarea
+    id: logs
+    attributes:
+      label: Log
+      description: |
+        Settings → App logs → Open folder. Attach the file for that day, or paste the lines
+        around the time it happened.
+      render: text
